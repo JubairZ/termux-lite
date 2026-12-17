@@ -1,0 +1,53 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.termux.lite" android:versionCode="6" android:versionName="1.0.0">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <application android:label="Termux Lite" android:icon="@drawable/terminal_icon"
+        android:theme="@style/Console" android:allowBackup="false">
+        <activity android:name="org.liteshell.terminal.MainActivity" android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name="org.liteshell.terminal.TerminalNotificationService"
+            android:exported="false" />
+        <activity android:name="com.lshell.app.TermuxFileReceiverActivity"
+            android:label="Termux Lite" android:exported="true"
+            android:excludeFromRecents="true" android:taskAffinity="com.termux.lite.filereceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="message/*" />
+                <data android:mimeType="multipart/*" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/*xml*" />
+                <data android:mimeType="application/*latex*" />
+                <data android:mimeType="application/javascript" />
+            </intent-filter>
+        </activity>
+        <service android:name="com.lshell.app.TermuxService" android:exported="false" />
+        <receiver android:name="com.lshell.app.TermuxOpenReceiver" android:exported="false" />
+        <provider android:name="com.lshell.app.TermuxFileProvider"
+            android:authorities="com.termux.lite.fileprovider"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

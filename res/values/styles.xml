@@ -1,0 +1,11 @@
+<resources>
+    <color name="active">#16644F</color>
+    <color name="background">#0B1016</color>
+    <style name="Console" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">#151E28</item>
+        <item name="android:colorAccent">#59E2BB</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

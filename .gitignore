@@ -1,0 +1,7 @@
+/build/
+*.jks
+*.p12
+*.apk
+*.idsig
+__pycache__/
+*.pyc
